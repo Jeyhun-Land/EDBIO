@@ -135,8 +135,31 @@
       background: #eef2ee;
       object-fit: cover;
       border-radius: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       display: block;
+    }
+    .modal-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .modal-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.7;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .modal-thumb.active,
+    .modal-thumb:hover {
+      opacity: 1;
+      border-color: #233b2c;
     }
     .modal h2 {
       font-size: 1.45rem;
@@ -181,6 +204,7 @@
         data-title="EDBIO Scalp Treatment"
         data-price="$38.00"
         data-img="scalp-treatment.jpg"
+        data-images="scalp-treatment.jpg"
         data-desc="Botanical scalp serum formulated with nettle leaf extract to nourish, refresh, and support healthy-looking hair. Ideal for daily scalp care."
         data-stripe="https://buy.stripe.com/00w3cv0sd1qd2B4dlU0kE00">
         <div>
@@ -197,6 +221,7 @@
         data-title="EDBIO Blemish Balance Daily Serum"
         data-price="$35.88"
         data-img="blemish-serum.jpg"
+        data-images="blemish-serum.jpg,edbio-blemish2.jpg,edbio-blemish3.png,edbio-blemish4.png"
         data-desc="Concentrated daily serum formulated to help visibly balance blemish-prone skin, refine texture, and promote a clearer, smoother complexion."
         data-stripe="https://buy.stripe.com/7sY8wP0sd7OBgrU5Ts0kE01">
         <div>
@@ -220,6 +245,7 @@
     <div class="modal" role="dialog" aria-modal="true">
       <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
       <img src="" alt="" class="modal-img" id="modalImg">
+      <div class="modal-thumbs" id="modalThumbs"></div>
       <h2 id="modalTitle"></h2>
       <div class="price" id="modalPrice"></div>
       <p id="modalDesc"></p>
@@ -233,37 +259,3 @@
 
   <script>
     const modal = document.getElementById('productModal');
-    const modalImg = document.getElementById('modalImg');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalPrice = document.getElementById('modalPrice');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalStripe = document.getElementById('modalStripe');
-    const closeModal = document.getElementById('closeModal');
-
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('.btn')) return;
-        modalImg.src = card.dataset.img;
-        modalImg.alt = card.dataset.title;
-        modalTitle.textContent = card.dataset.title;
-        modalPrice.textContent = card.dataset.price;
-        modalDesc.textContent = card.dataset.desc;
-        modalStripe.href = card.dataset.stripe;
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-      });
-    });
-
-    function hideModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-    }
-
-    closeModal.addEventListener('click', hideModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) hideModal();
-    });
-  </script>
-
-</body>
-</html>
