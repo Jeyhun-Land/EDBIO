@@ -259,3 +259,62 @@
 
   <script>
     const modal = document.getElementById('productModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalThumbs = document.getElementById('modalThumbs');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalStripe = document.getElementById('modalStripe');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.btn')) return;
+
+        const images = (card.dataset.images || card.dataset.img)
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        modalImg.src = images[0];
+        modalImg.alt = card.dataset.title;
+        modalThumbs.innerHTML = '';
+
+        if (images.length > 1) {
+          images.forEach((src, index) => {
+            const thumb = document.createElement('img');
+            thumb.src = src;
+            thumb.alt = card.dataset.title + ' view ' + (index + 1);
+            thumb.className = 'modal-thumb' + (index === 0 ? ' active' : '');
+            thumb.addEventListener('click', () => {
+              modalImg.src = src;
+              modalThumbs.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+              thumb.classList.add('active');
+            });
+            modalThumbs.appendChild(thumb);
+          });
+        }
+
+        modalTitle.textContent = card.dataset.title;
+        modalPrice.textContent = card.dataset.price;
+        modalDesc.textContent = card.dataset.desc;
+        modalStripe.href = card.dataset.stripe;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function hideModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hideModal();
+    });
+  </script>
+
+</body>
+</html>
+
