@@ -48,6 +48,12 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
     }
     .product-img {
       width: 100%;
@@ -87,6 +93,63 @@
       transition: background 0.2s;
     }
     .btn:hover { background-color: #355942; }
+
+    /* Product Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: none;
+      background: #eef2ef;
+      color: #1f2922;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #eef2ee;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .modal h2 {
+      font-size: 1.45rem;
+      color: #233b2c;
+      margin-bottom: 6px;
+    }
+    .modal .price { margin-bottom: 14px; }
+    .modal p {
+      color: #4f5e54;
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+
     .trust {
       margin-top: 44px;
       text-align: center;
@@ -114,11 +177,14 @@
     <section class="products">
 
       <!-- Product 1 -->
-      <div class="card">
+      <div class="card"
+        data-title="EDBIO Scalp Treatment"
+        data-price="$38.00"
+        data-img="scalp-treatment.jpg"
+        data-desc="Botanical scalp serum formulated with nettle leaf extract to nourish, refresh, and support healthy-looking hair. Ideal for daily scalp care."
+        data-stripe="https://buy.stripe.com/00w3cv0sd1qd2B4dlU0kE00">
         <div>
-      <a href="https://buy.stripe.com/00w3cv0sd1qd2B4dlU0kE00">
-  <img src="scalp-treatment.jpg" alt="EDBIO Scalp Treatment" class="product-img">
-</a>
+          <img src="scalp-treatment.jpg" alt="EDBIO Scalp Treatment" class="product-img">
           <h2>EDBIO Scalp Treatment</h2>
           <div class="price">$38.00</div>
           <p>Botanical scalp serum formulated with nettle leaf extract to nourish, refresh, and support healthy-looking hair. Ideal for daily scalp care.</p>
@@ -127,11 +193,14 @@
       </div>
 
       <!-- Product 2 -->
-      <div class="card">
+      <div class="card"
+        data-title="EDBIO Blemish Balance Daily Serum"
+        data-price="$35.88"
+        data-img="blemish-serum.jpg"
+        data-desc="Concentrated daily serum formulated to help visibly balance blemish-prone skin, refine texture, and promote a clearer, smoother complexion."
+        data-stripe="https://buy.stripe.com/7sY8wP0sd7OBgrU5Ts0kE01">
         <div>
-  <a href="https://buy.stripe.com/7sY8wP0sd7OBgrU5Ts0kE01">
-  <img src="blemish-serum.jpg" alt="EDBIO Blemish Balance Daily Serum" class="product-img">
-</a>
+          <img src="blemish-serum.jpg" alt="EDBIO Blemish Balance Daily Serum" class="product-img">
           <h2>EDBIO Blemish Balance Daily Serum</h2>
           <div class="price">$35.88</div>
           <p>Concentrated daily serum formulated to help visibly balance blemish-prone skin, refine texture, and promote a clearer, smoother complexion.</p>
@@ -146,9 +215,55 @@
     </div>
   </main>
 
+  <!-- Product Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      <img src="" alt="" class="modal-img" id="modalImg">
+      <h2 id="modalTitle"></h2>
+      <div class="price" id="modalPrice"></div>
+      <p id="modalDesc"></p>
+      <a href="#" class="btn" id="modalStripe">Buy Now</a>
+    </div>
+  </div>
+
   <footer>
     <p>&copy; 2026 ED-BIO. All rights reserved. &bull; Contact: support@ed-bio.shop</p>
   </footer>
+
+  <script>
+    const modal = document.getElementById('productModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalStripe = document.getElementById('modalStripe');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.btn')) return;
+        modalImg.src = card.dataset.img;
+        modalImg.alt = card.dataset.title;
+        modalTitle.textContent = card.dataset.title;
+        modalPrice.textContent = card.dataset.price;
+        modalDesc.textContent = card.dataset.desc;
+        modalStripe.href = card.dataset.stripe;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function hideModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hideModal();
+    });
+  </script>
 
 </body>
 </html>
