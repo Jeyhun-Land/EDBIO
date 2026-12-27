@@ -47,11 +47,24 @@
     .secure { margin-top: 10px; text-align: center; color: #55665b; font-size: 0.85rem; }
     .ship { margin-top: 14px; color: #4f5e54; font-size: 0.92rem; }
 
-    .sections { margin-top: 44px; background: #fff; border: 1px solid #e5e9e4; border-radius: 12px; padding: 8px 28px 20px; }
-    .sections section { padding-top: 22px; }
-    .sections h2 { font-size: 1.15rem; color: #233b2c; margin-bottom: 8px; }
-    .sections p, .sections li { color: #3f4f45; font-size: 0.97rem; margin-bottom: 8px; }
-    .sections ul, .sections ol { padding-left: 22px; }
+    .sections { margin-top: 44px; background: #fff; border: 1px solid #e5e9e4; border-radius: 12px; overflow: hidden; }
+    .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid #e5e9e4; background: #f4f7f3; padding: 8px 8px 0; }
+    .tabs button {
+      font: inherit; font-weight: 600; font-size: 0.92rem; color: #55665b; background: none; border: none;
+      padding: 10px 16px; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent;
+    }
+    .tabs button:hover { color: #233b2c; }
+    .tabs button[aria-selected="true"] { color: #233b2c; border-bottom-color: #233b2c; }
+    .panel { padding: 22px 28px 26px; }
+    .panel[hidden] { display: none; }
+    .panel h3 { font-size: 1.05rem; color: #233b2c; margin: 18px 0 8px; }
+    .panel h3:first-child { margin-top: 0; }
+    .panel p, .panel li { color: #3f4f45; font-size: 0.97rem; margin-bottom: 8px; }
+    .panel ul, .panel ol { padding-left: 22px; }
+    .panel li strong { color: #233b2c; }
+    details.faq { border-bottom: 1px solid #eef2ee; padding: 12px 0; }
+    details.faq summary { cursor: pointer; font-weight: 600; color: #233b2c; }
+    details.faq p { margin: 8px 0 0; }
     table.details { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
     table.details th { text-align: left; width: 38%; color: #55665b; font-weight: 600; padding: 8px 12px 8px 0; border-bottom: 1px solid #eef2ee; vertical-align: top; }
     table.details td { padding: 8px 0; border-bottom: 1px solid #eef2ee; color: #3f4f45; }
@@ -80,7 +93,7 @@ const PRODUCTS = {
 
   "scalp-treatment": {
     name: "EDBIO Scalp Treatment",
-    tagline: "Botanical scalp serum for everyday scalp care.",
+    tagline: "Hair & Scalp Treatment Serum for men and women.",
     price: "$38.00",
     buyLink: "https://buy.stripe.com/00w3cv0sd1qd2B4dlU0kE00",
     images: [
@@ -89,21 +102,42 @@ const PRODUCTS = {
       { src: "scalp-treatment3.png", alt: "EDBIO Scalp Treatment - photo 3" },
       { src: "scalp-treatment4.jpeg", alt: "EDBIO Scalp Treatment - photo 4" }
     ],
-    about: [
-      "A botanical scalp serum made with nettle oil and saw palmetto oil, designed to nourish and refresh the scalp as part of your daily hair care routine.",
-      "Made in the USA."
+    description: [
+      "EDBIO Hair & Scalp Treatment Serum is a targeted scalp-care treatment designed for both men and women. Its purpose is to support a healthier-looking scalp and complement your daily hair-care routine.",
+      "Made with nettle oil and saw palmetto oil, the formula is designed to help care for the scalp, soothe irritation, and support scalp hydration and comfort."
     ],
-    keyIngredients: [
-      "Nettle oil",
-      "Saw palmetto oil"
+    benefits: [
+      "Supports a healthier-looking scalp.",
+      "Helps soothe scalp irritation.",
+      "Helps care for dry and uncomfortable scalp.",
+      "Supports a clean and balanced scalp environment.",
+      "Designed for both men and women.",
+      "Complements your regular hair-care routine."
+    ],
+    features: [
+      "Hair and scalp care formula.",
+      "Suitable for men and women.",
+      "Designed for regular scalp-care routines."
+    ],
+    ingredients: [
+      ["Nettle oil", ""],
+      ["Saw palmetto oil", ""]
     ],
     fullIngredients: "",
-    howToUse: [],
+    howToUse: [
+      "Apply the serum directly to the scalp.",
+      "Gently massage the scalp for 2-3 minutes.",
+      "Follow the usage instructions provided on the product packaging."
+    ],
+    faq: [
+      ["Who can use this treatment?", "The product is designed for both men and women."],
+      ["How should I apply it?", "Apply directly to the scalp and gently massage for 2-3 minutes, following the product label instructions."],
+      ["When can results be expected?", "Results vary from person to person. Consistent use as part of your regular hair-care routine is recommended."]
+    ],
     details: [
       ["Size", "1 fl oz (30 ml)"],
       ["Made in", "USA"],
-      ["Skin / hair type", ""],
-      ["Free from", ""]
+      ["Suitable for", "Men and women"]
     ],
     safety: "",
     shipping: "Ships from our US warehouse to addresses within the United States."
@@ -111,7 +145,7 @@ const PRODUCTS = {
 
   "blemish-balance": {
     name: "EDBIO Blemish Balance Daily Serum",
-    tagline: "Daily serum for blemish-prone skin.",
+    tagline: "Lightweight daily serum for blemish-prone skin.",
     price: "$35.88",
     buyLink: "https://buy.stripe.com/7sY8wP0sd7OBgrU5Ts0kE01",
     images: [
@@ -120,18 +154,40 @@ const PRODUCTS = {
       { src: "edbio-blemish3.png", alt: "EDBIO Blemish Balance Daily Serum - photo 3" },
       { src: "edbio-blemish4.png", alt: "EDBIO Blemish Balance Daily Serum - photo 4" }
     ],
-    about: [
-      "A concentrated daily serum formulated for blemish-prone skin, to help keep skin looking balanced, smooth and clear as part of your daily routine.",
-      "Made in the USA."
+    description: [
+      "EDBIO Blemish Balance Daily Serum is a lightweight daily serum formulated to help reduce the look of blemishes and post-blemish marks.",
+      "Powered by 1% Salicylic Acid (BHA), Lactic Acid, Niacinamide (Vitamin B3), Zinc PCA, and Hyaluronic Acid, it gently exfoliates, helps balance skin, calms the look of redness, and hydrates.",
+      "Ideal for blemish-prone skin, this formula helps keep pores clear, skin smooth, and complexion balanced with daily use."
     ],
-    keyIngredients: [],
+    benefits: [
+      "Helps reduce the appearance of blemishes.",
+      "Helps improve the appearance of post-blemish marks.",
+      "Gently exfoliates and helps keep pores clear.",
+      "Helps balance excess oil.",
+      "Calms the appearance of redness.",
+      "Provides lightweight hydration.",
+      "Supports smoother, more balanced-looking skin."
+    ],
+    features: [],
+    ingredients: [
+      ["1% Salicylic Acid (BHA)", "Helps exfoliate inside pores and reduce congestion."],
+      ["Lactic Acid", "Helps gently exfoliate the skin's surface."],
+      ["Niacinamide (Vitamin B3)", "Helps improve the appearance of uneven tone and redness."],
+      ["Zinc PCA", "Helps support oil balance."],
+      ["Hyaluronic Acid", "Helps hydrate and maintain skin moisture."]
+    ],
     fullIngredients: "",
     howToUse: [],
+    faq: [
+      ["Is this serum suitable for sensitive skin?", "This serum is designed for blemish-prone skin. If your skin is sensitive, we recommend testing it on a small area first and reading the ingredient list on your packaging."],
+      ["Can I use this serum every day?", "Yes, it is designed as a daily serum. Follow the directions on the product packaging."],
+      ["Will this help with post-blemish marks?", "With consistent use, the serum is intended to help improve the appearance of post-blemish marks and uneven skin texture."],
+      ["Can I use it with other skincare products?", "It is designed to layer well under moisturizer, sunscreen and makeup."],
+      ["How long does it take to see results?", "Results vary depending on skin type and routine. Some people may notice changes within a few weeks."]
+    ],
     details: [
-      ["Size", ""],
       ["Made in", "USA"],
-      ["Skin type", ""],
-      ["Free from", ""]
+      ["Skin type", "Blemish-prone skin"]
     ],
     safety: "",
     shipping: "Ships from our US warehouse to addresses within the United States."
@@ -164,9 +220,6 @@ const PRODUCTS = {
 
   document.title = p.name + " | ED-BIO";
 
-  function section(title, node) {
-    return el("section", {}, [el("h2", { text: title }), node]);
-  }
   function list(tag, items) {
     return el(tag, {}, items.map(function (t) { return el("li", { text: t }); }));
   }
@@ -215,26 +268,30 @@ const PRODUCTS = {
     }
   }
 
-  var sections = el("div", { "class": "sections" });
-  if (p.about && p.about.length)
-    sections.appendChild(section("About this product", el("div", {}, p.about.map(function (t) { return el("p", { text: t }); }))));
-  if (p.keyIngredients && p.keyIngredients.length)
-    sections.appendChild(section("Key ingredients", list("ul", p.keyIngredients)));
-  if (p.fullIngredients)
-    sections.appendChild(section("Full ingredients", el("p", { text: p.fullIngredients })));
-  if (p.howToUse && p.howToUse.length)
-    sections.appendChild(section("How to use", list("ol", p.howToUse)));
-  var rows = (p.details || []).filter(function (r) { return r[1]; });
-  if (rows.length) {
-    var tbl = el("table", { "class": "details" }, rows.map(function (r) {
-      return el("tr", {}, [el("th", { text: r[0] }), el("td", { text: r[1] })]);
-    }));
-    sections.appendChild(section("Product details", tbl));
-  }
-  if (p.safety)
-    sections.appendChild(section("Safety information", el("p", { text: p.safety })));
-  if (sections.children.length) app.appendChild(sections);
-})();
-</script>
-</body>
-</html>
+  /* ---- Tabs: only non-empty tabs are shown ---- */
+  var tabs = [];
+  function nonEmpty(x) { return x && x.length; }
+
+  if (nonEmpty(p.description)) tabs.push({ title: "Description", build: function (panel) {
+    p.description.forEach(function (t) { panel.appendChild(el("p", { text: t })); });
+  }});
+
+  if (nonEmpty(p.benefits) || nonEmpty(p.features)) tabs.push({ title: "Key Benefits", build: function (panel) {
+    if (nonEmpty(p.benefits)) { panel.appendChild(el("h3", { text: "Key Benefits" })); panel.appendChild(list("ul", p.benefits)); }
+    if (nonEmpty(p.features)) { panel.appendChild(el("h3", { text: "Product Features" })); panel.appendChild(list("ul", p.features)); }
+  }});
+
+  if (nonEmpty(p.ingredients) || p.fullIngredients) tabs.push({ title: "Ingredients", build: function (panel) {
+    if (nonEmpty(p.ingredients)) {
+      panel.appendChild(el("h3", { text: "Key Ingredients" }));
+      panel.appendChild(el("ul", {}, p.ingredients.map(function (r) {
+        var li = el("li", {});
+        li.appendChild(el("strong", { text: r[0] }));
+        if (r[1]) li.appendChild(document.createTextNode(": " + r[1]));
+        return li;
+      })));
+    }
+    if (p.fullIngredients) { panel.appendChild(el("h3", { text: "Full Ingredients" })); panel.appendChild(el("p", { text: p.fullIngredients })); }
+  }});
+
+  if (nonEmpty(p.howToUse)) tabs.push({ title: "How to Use", build:
