@@ -34,7 +34,7 @@
       margin: 40px auto;
       padding: 0 20px;
     }
-        .products {
+    .products {
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
@@ -113,9 +113,38 @@
       color: #6b7a70;
       font-size: 0.85rem;
     }
+    .topnav {
+      background: #233b2c;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 28px;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topnav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .topnav a:hover { border-bottom-color: #ffffff; }
+    html { scroll-behavior: smooth; scroll-padding-top: 60px; }
   </style>
 </head>
 <body>
+
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="#products">Products</a>
+    <a href="mailto:support@ed-bio.shop?subject=Help">Help</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
   <header>
     <h1>ED-BIO</h1>
@@ -123,7 +152,7 @@
   </header>
 
   <main class="container">
-    <section class="products">
+    <section class="products" id="products">
 
       <!-- Product 1 -->
       <div class="card">
@@ -154,7 +183,7 @@
     </div>
   </main>
 
-  <footer>
+  <footer id="contact">
     <p>&copy; 2026 ED-BIO. All rights reserved. &bull; Contact: support@ed-bio.shop</p>
   </footer>
 
