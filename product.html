@@ -155,7 +155,11 @@ const PRODUCTS = {
       { src: "edbio-blemish4.png", alt: "EDBIO Blemish Balance Daily Serum - photo 4" }
     ],
     description: [
-     "EDBIO Blemish Balance Daily Serum is a lightweight, dermatologist-tested daily serum formulated to help reduce the look of blemishes and post-blemish marks.",
+      "EDBIO Blemish Balance Daily Serum is a lightweight, dermatologist-tested daily serum formulated to help reduce the look of blemishes and post-blemish marks.",
+      "Powered by 1% Salicylic Acid (BHA), Lactic Acid, Niacinamide (Vitamin B3), Zinc PCA, and Hyaluronic Acid, it gently exfoliates, helps balance skin, calms the look of redness, and hydrates.",
+      "Ideal for blemish-prone skin, this formula helps keep pores clear, skin smooth, and complexion balanced with daily use."
+    ],
+    benefits: [
       "Helps reduce the appearance of blemishes.",
       "Helps improve the appearance of post-blemish marks.",
       "Gently exfoliates and helps keep pores clear.",
@@ -290,4 +294,46 @@ const PRODUCTS = {
     if (p.fullIngredients) { panel.appendChild(el("h3", { text: "Full Ingredients" })); panel.appendChild(el("p", { text: p.fullIngredients })); }
   }});
 
-  if (nonEmpty(p.howToUse)) tabs.push({ title: "How to Use", build:
+  if (nonEmpty(p.howToUse)) tabs.push({ title: "How to Use", build: function (panel) {
+    panel.appendChild(list("ol", p.howToUse));
+  }});
+
+  if (nonEmpty(p.faq)) tabs.push({ title: "FAQ", build: function (panel) {
+    p.faq.forEach(function (qa) {
+      panel.appendChild(el("details", { "class": "faq" }, [el("summary", { text: qa[0] }), el("p", { text: qa[1] })]));
+    });
+  }});
+
+  var rows = (p.details || []).filter(function (r) { return r[1]; });
+  if (rows.length || p.safety) tabs.push({ title: "Details", build: function (panel) {
+    if (rows.length) panel.appendChild(el("table", { "class": "details" }, rows.map(function (r) {
+      return el("tr", {}, [el("th", { text: r[0] }), el("td", { text: r[1] })]);
+    })));
+    if (p.safety) { panel.appendChild(el("h3", { text: "Safety Information" })); panel.appendChild(el("p", { text: p.safety })); }
+  }});
+
+  if (tabs.length) {
+    var wrap = el("div", { "class": "sections" });
+    var bar = el("div", { "class": "tabs", role: "tablist" });
+    var panels = [];
+    tabs.forEach(function (t, i) {
+      var btn = el("button", { type: "button", role: "tab", "aria-selected": i === 0 ? "true" : "false", text: t.title });
+      var panel = el("div", { "class": "panel", role: "tabpanel" });
+      if (i !== 0) panel.setAttribute("hidden", "");
+      t.build(panel);
+      btn.addEventListener("click", function () {
+        Array.prototype.forEach.call(bar.children, function (b) { b.setAttribute("aria-selected", "false"); });
+        panels.forEach(function (x) { x.setAttribute("hidden", ""); });
+        btn.setAttribute("aria-selected", "true");
+        panel.removeAttribute("hidden");
+      });
+      bar.appendChild(btn); panels.push(panel);
+    });
+    wrap.appendChild(bar);
+    panels.forEach(function (x) { wrap.appendChild(x); });
+    app.appendChild(wrap);
+  }
+})();
+</script>
+</body>
+</html>
