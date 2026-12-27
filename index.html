@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ED-BIO | Clean Botanical Essentials</title>
+  <title>EDBIO Scalp Treatment | ED-BIO</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -13,308 +13,58 @@
       line-height: 1.6;
     }
     header {
-      text-align: center;
-      padding: 50px 20px 36px;
+      padding: 20px;
       background: #ffffff;
       border-bottom: 1px solid #e5e9e4;
+      text-align: center;
     }
-    header h1 {
-      font-size: 2.3rem;
+    header a {
+      text-decoration: none;
+      font-size: 1.7rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       color: #233b2c;
     }
-    header p {
-      max-width: 560px;
-      margin: 12px auto 0;
-      color: #55665b;
-      font-size: 1.02rem;
-    }
     .container {
-      max-width: 960px;
-      margin: 40px auto;
+      max-width: 1000px;
+      margin: 36px auto;
       padding: 0 20px;
     }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 28px;
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: #233b2c;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
     }
-    .card {
+    .back-link:hover { text-decoration: underline; }
+    .product-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
       background: #ffffff;
       border: 1px solid #e5e9e4;
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-    }
-    .product-img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      background: #eef2ee;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 18px;
-      display: block;
-    }
-    .card h2 {
-      font-size: 1.35rem;
-      color: #233b2c;
-      margin-bottom: 8px;
-    }
-    .price {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #2f5233;
-      margin-bottom: 12px;
-    }
-    .card p {
-      color: #4f5e54;
-      margin-bottom: 22px;
-      font-size: 0.95rem;
-    }
-    .btn {
-      display: block;
-      text-align: center;
-      background-color: #233b2c;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 14px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .btn:hover { background-color: #355942; }
-
-    /* Product Detail Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 18, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1000;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #ffffff;
       border-radius: 14px;
-      max-width: 520px;
-      width: 100%;
-      padding: 24px;
-      position: relative;
-      max-height: 90vh;
-      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
     }
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      border: none;
-      background: #eef2ef;
-      color: #1f2922;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-    .modal-img {
+    .main-img {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #eef2ee;
       object-fit: cover;
       border-radius: 10px;
-      margin-bottom: 12px;
+      background: #eef2ee;
       display: block;
+      margin-bottom: 14px;
     }
-    .modal-thumbs {
-      display: flex;
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
-      overflow-x: auto;
-      padding-bottom: 4px;
     }
-    .modal-thumb {
-      width: 64px;
-      height: 64px;
+    .thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 6px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      flex-shrink: 0;
-      opacity: 0.7;
-      transition: opacity 0.2s, border-color 0.2s;
-    }
-    .modal-thumb.active,
-    .modal-thumb:hover {
-      opacity: 1;
-      border-color: #233b2c;
-    }
-    .modal h2 {
-      font-size: 1.45rem;
-      color: #233b2c;
-      margin-bottom: 6px;
-    }
-    .modal .price { margin-bottom: 14px; }
-    .modal p {
-      color: #4f5e54;
-      margin-bottom: 22px;
-      font-size: 0.98rem;
-    }
-
-    .trust {
-      margin-top: 44px;
-      text-align: center;
-      color: #55665b;
-      font-size: 0.9rem;
-    }
-    footer {
-      text-align: center;
-      padding: 28px 20px;
-      margin-top: 40px;
-      border-top: 1px solid #e5e9e4;
-      color: #6b7a70;
-      font-size: 0.85rem;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>ED-BIO</h1>
-    <p>Naturally derived formulas crafted for everyday balance. Ships across the United States.</p>
-  </header>
-
-  <main class="container">
-    <section class="products">
-
-      <!-- Product 1 -->
-      <div class="card"
-        data-title="EDBIO Scalp Treatment"
-        data-price="$38.00"
-        data-img="scalp-treatment.jpg"
-        data-images="scalp-treatment.jpg,scalp-treatment2.png,scalp-treatment3.png,scalp-treatment4.jpeg"
-        data-desc="Botanical scalp serum formulated with nettle leaf extract to nourish, refresh, and support healthy-looking hair. Ideal for daily scalp care."
-        data-stripe="https://buy.stripe.com/00w3cv0sd1qd2B4dlU0kE00">
-        <div>
-          <img src="scalp-treatment.jpg" alt="EDBIO Scalp Treatment" class="product-img">
-          <h2>EDBIO Scalp Treatment</h2>
-          <div class="price">$38.00</div>
-          <p>Botanical scalp serum formulated with nettle leaf extract to nourish, refresh, and support healthy-looking hair. Ideal for daily scalp care.</p>
-        </div>
-        <a href="https://buy.stripe.com/00w3cv0sd1qd2B4dlU0kE00" class="btn">Buy Now</a>
-      </div>
-
-      <!-- Product 2 -->
-      <div class="card"
-        data-title="EDBIO Blemish Balance Daily Serum"
-        data-price="$35.88"
-        data-img="blemish-serum.jpg"
-        data-images="blemish-serum.jpg,edbio-blemish2.jpg,edbio-blemish3.png,edbio-blemish4.png"
-        data-desc="Concentrated daily serum formulated to help visibly balance blemish-prone skin, refine texture, and promote a clearer, smoother complexion."
-        data-stripe="https://buy.stripe.com/7sY8wP0sd7OBgrU5Ts0kE01">
-        <div>
-          <img src="blemish-serum.jpg" alt="EDBIO Blemish Balance Daily Serum" class="product-img">
-          <h2>EDBIO Blemish Balance Daily Serum</h2>
-          <div class="price">$35.88</div>
-          <p>Concentrated daily serum formulated to help visibly balance blemish-prone skin, refine texture, and promote a clearer, smoother complexion.</p>
-        </div>
-        <a href="https://buy.stripe.com/7sY8wP0sd7OBgrU5Ts0kE01" class="btn">Buy Now</a>
-      </div>
-
-    </section>
-
-    <div class="trust">
-      <p>Secure checkout powered by Stripe &bull; Fast US Shipping &bull; 30-Day Return Policy</p>
-    </div>
-  </main>
-
-  <!-- Product Modal -->
-  <div class="modal-backdrop" id="productModal" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true">
-      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
-      <img src="" alt="" class="modal-img" id="modalImg">
-      <div class="modal-thumbs" id="modalThumbs"></div>
-      <h2 id="modalTitle"></h2>
-      <div class="price" id="modalPrice"></div>
-      <p id="modalDesc"></p>
-      <a href="#" class="btn" id="modalStripe">Buy Now</a>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2026 ED-BIO. All rights reserved. &bull; Contact: support@ed-bio.shop</p>
-  </footer>
-
-  <script>
-    const modal = document.getElementById('productModal');
-    const modalImg = document.getElementById('modalImg');
-    const modalThumbs = document.getElementById('modalThumbs');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalPrice = document.getElementById('modalPrice');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalStripe = document.getElementById('modalStripe');
-    const closeModal = document.getElementById('closeModal');
-
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('.btn')) return;
-
-        const images = (card.dataset.images || card.dataset.img)
-          .split(',')
-          .map(s => s.trim())
-          .filter(Boolean);
-
-        modalImg.src = images[0];
-        modalImg.alt = card.dataset.title;
-        modalThumbs.innerHTML = '';
-
-        if (images.length > 1) {
-          images.forEach((src, index) => {
-            const thumb = document.createElement('img');
-            thumb.src = src;
-            thumb.alt = card.dataset.title + ' view ' + (index + 1);
-            thumb.className = 'modal-thumb' + (index === 0 ? ' active' : '');
-            thumb.addEventListener('click', () => {
-              modalImg.src = src;
-              modalThumbs.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
-              thumb.classList.add('active');
-            });
-            modalThumbs.appendChild(thumb);
-          });
-        }
-
-        modalTitle.textContent = card.dataset.title;
-        modalPrice.textContent = card.dataset.price;
-        modalDesc.textContent = card.dataset.desc;
-        modalStripe.href = card.dataset.stripe;
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-      });
-    });
-
-    function hideModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-    }
-
-    closeModal.addEventListener('click', hideModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) hideModal();
-    });
-  </script>
-
-</body>
-</html>
 
