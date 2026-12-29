@@ -135,30 +135,26 @@
     }
     .topnav a:hover { border-bottom-color: #ffffff; }
     html { scroll-behavior: smooth; scroll-padding-top: 60px; }
-    /* ---- Top bar with logo ---- */
-    .topnav { background:#233b2c; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 28px; padding:10px 24px; position:sticky; top:0; z-index:10; }
-    .topnav a.logo, .topnav a.logo:hover { display:block; background:#f7f7f7; border-radius:8px; padding:4px 10px; border-bottom:0; }
-    .topnav .logo span { display:block; position:relative; width:89.7px; height:40px; overflow:hidden; }
-    .topnav .logo img { position:absolute; width:138.5px; height:auto; left:-30.3px; top:-17.3px; max-width:none; }
-    .topnav .links { display:flex; flex-wrap:wrap; gap:8px 28px; }
-    .topnav .links a { color:#ffffff; text-decoration:none; font-weight:600; font-size:0.95rem; letter-spacing:0.04em; padding:2px 0; border-bottom:2px solid transparent; }
-    .topnav .links a:hover, .topnav .links a.active { border-bottom-color:#ffffff; }
+    /* ---- Logo in header ---- */
+    .topnav { background:#233b2c; display:flex; justify-content:center; flex-wrap:wrap; gap:8px 28px; padding:14px 20px; position:sticky; top:0; z-index:10; }
+    .topnav a { color:#ffffff; text-decoration:none; font-weight:600; font-size:0.95rem; letter-spacing:0.04em; padding:2px 0; border-bottom:2px solid transparent; }
+    .topnav a:hover, .topnav a.active { border-bottom-color:#ffffff; }
+    header { background:#f7f7f7; }
+    .brandlogo { display:block; position:relative; width:201.8px; height:90px; overflow:hidden; margin:0 auto 10px; }
+    .brandlogo img { position:absolute; width:311.7px; height:auto; left:-68.2px; top:-39px; max-width:none; }
   </style>
 </head>
 <body>
 
   <nav class="topnav">
-    <a class="logo" href="index.html"><span><img src="EDBIO-LOGO.jpeg" alt="EDBIO"></span></a>
-    <div class="links">
-      <a href="index.html">Home</a>
-      <a href="#products">Products</a>
-      <a href="mailto:support@ed-bio.shop?subject=Help">Help</a>
-      <a href="contact.html" target="_blank" rel="noopener">Contact</a>
-    </div>
+    <a href="index.html">Home</a>
+    <a href="#products">Products</a>
+    <a href="mailto:support@ed-bio.shop?subject=Help">Help</a>
+    <a href="contact.html" target="_blank" rel="noopener">Contact</a>
   </nav>
 
   <header>
-    <h1>ED-BIO</h1>
+    <a class="brandlogo" href="index.html"><img src="EDBIO-LOGO.jpeg" alt="EDBIO"></a>
     <p>Naturally derived formulas crafted for everyday balance. Ships across the United States.</p>
   </header>
 
